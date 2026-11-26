@@ -3,9 +3,14 @@ import cors from 'cors';
 import router from './routes/api.js';
 
 const app = express();
-const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? '').split(',').map(value => value.trim()).filter(Boolean);
+const productionOrigins = [
+  'https://portfolioo-public.vercel.app',
+  'https://portfolioo-admin.vercel.app'
+];
+const configuredOrigins = (process.env.ALLOWED_ORIGINS ?? '').split(',').map(value => value.trim()).filter(Boolean);
+const allowedOrigins = new Set([...productionOrigins, ...configuredOrigins]);
 app.use(cors({ origin(origin, callback) {
-  if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+  if (!origin || allowedOrigins.has(origin)) return callback(null, true);
   return callback(new Error('Origin is not allowed by CORS'));
 } }));
 app.use(express.json({ limit: '1mb' }));
