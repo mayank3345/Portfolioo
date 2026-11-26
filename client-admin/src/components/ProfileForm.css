@@ -1,0 +1,35 @@
+.editor-section { min-width: 0; padding-top: 10px; }
+.editor-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.editor-section-heading h3 { margin: 0 0 5px; color: #283027; font: 600 16px Manrope; }
+.editor-section-heading .hint { line-height: 1.5; }
+.editor-section-heading .quiet { flex: 0 0 auto; }
+.editable-rows, .entry-cards { display: grid; gap: 10px; }
+.editable-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 12px; padding: 15px; border: 1px solid #e5e9e1; border-radius: 5px; background: #fafbf9; }
+.skills-editor-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.skill-row { grid-template-columns: minmax(0, 1fr) 28px; align-items: center; gap: 6px; padding: 6px 8px; background: #fff; }
+.skill-row input { min-width: 0; padding: 8px 9px !important; }
+.editable-row label, .entry-grid label { min-width: 0; }
+.editable-row select { width: 100%; padding: 11px 12px; border: 1px solid #dfe3db; border-radius: 3px; outline-color: #91a580; background: #fff; color: #222820; font-size: 13px; }
+.row-remove { align-self: end; padding: 10px 7px; border: 0; background: transparent; color: #98564e; font-size: 11px; white-space: nowrap; }
+.row-remove:hover { text-decoration: underline; }
+.row-remove-icon { display: grid; width: 28px; height: 28px; align-self: center; place-items: center; padding: 0; border: 1px solid #e7d9d6; border-radius: 50%; background: #fff; color: #98564e; font-size: 19px; line-height: 1; }
+.row-remove-icon:hover { border-color: #c98f86; background: #fbf3f1; text-decoration: none; }
+.empty-editor { margin: 0; padding: 16px; border: 1px dashed #dce2d7; border-radius: 4px; color: #858c80; font-size: 12px; }
+.entry-card { min-width: 0; margin: 0; padding: 17px; border: 1px solid #e5e9e1; border-radius: 5px; background: #fafbf9; }
+.entry-card legend { padding: 0 7px; color: #56634f; font-size: 11px; font-weight: 600; }
+.entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 14px; }
+.entry-grid select { width: 100%; padding: 11px 12px; border: 1px solid #dfe3db; border-radius: 3px; outline-color: #91a580; background: #fff; color: #222820; font-size: 13px; }
+.entry-grid .row-remove { justify-self: start; }
+@media (max-width: 760px) {
+  .editor-section-heading { align-items: flex-start; }
+  .editable-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .skills-editor-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .editable-row .row-remove { justify-self: start; padding: 4px 0; }
+}
+@media (max-width: 540px) {
+  .editor-section-heading { flex-direction: column; }
+  .entry-grid { grid-template-columns: 1fr; }
+  .editable-row { grid-template-columns: 1fr; }
+  .skills-editor-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skill-row { grid-template-columns: minmax(0, 1fr) 28px; }
+}

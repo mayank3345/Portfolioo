@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/dev.js",
+    "start": "node --env-file-if-exists=.env src/dev.js",
+    "seed:admin": "node --env-file-if-exists=.env scripts/seed-admin.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^2.5.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "groq-sdk": "^0.9.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^2.4.5",
+    "resend": "^4.0.1"
+  }
+}

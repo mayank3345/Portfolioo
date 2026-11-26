@@ -1,0 +1,45 @@
+.status-backdrop {
+  position: fixed;
+  z-index: 3000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgb(20 29 22 / 48%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: status-fade-in 160ms ease-out both;
+}
+.status-dialog {
+  width: min(420px, 100%);
+  padding: 30px;
+  border: 1px solid #e4e9e1;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 24px 90px rgb(13 23 15 / 28%);
+  text-align: center;
+  animation: status-pop-in 180ms cubic-bezier(.2,.8,.2,1) both;
+}
+.status-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #edf3e9;
+  color: #47623d;
+  font: 600 22px 'DM Sans', sans-serif;
+}
+.status-error .status-icon { background: #f8ecea; color: #a34e45; }
+.status-info .status-icon { background: #edf1f5; color: #52667d; }
+.status-dialog h2 { margin: 0 0 9px; color: #273128; font: 650 21px Manrope, sans-serif; letter-spacing: -.035em; }
+.status-dialog p { margin: 0; color: #687166; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.status-close { min-width: 108px; margin-top: 23px; padding: 11px 18px; border: 0; border-radius: 4px; background: #293a2c; color: #fff; font-size: 12px; }
+.status-error .status-close { background: #8d443e; }
+.status-close:focus-visible { outline: 3px solid #a9bc98; outline-offset: 3px; }
+@keyframes status-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes status-pop-in { from { opacity: 0; transform: translateY(-14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .status-backdrop, .status-dialog { animation: none; }
+}

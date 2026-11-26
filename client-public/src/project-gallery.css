@@ -1,0 +1,5 @@
+.project-image.has-gallery { display: block; }
+.project-gallery { display: grid; width: 100%; height: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 4px; overflow: hidden; background: #f7f7f2; }
+.project-gallery img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
+.project-gallery.single-image { grid-template-columns: 1fr; }
+.project-gallery.multiple-images img:first-child { grid-row: span 2; }

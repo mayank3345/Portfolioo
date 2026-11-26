@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-monorepo",
+  "private": true,
+  "workspaces": ["server", "client-public", "client-admin"],
+  "scripts": {
+    "dev": "concurrently -n api,public,admin -c blue,green,magenta \"npm:dev:server\" \"npm:dev:public\" \"npm:dev:admin\"",
+    "dev:server": "npm run dev -w server",
+    "dev:public": "npm run dev -w client-public",
+    "dev:admin": "npm run dev -w client-admin",
+    "build": "npm run build -w client-public && npm run build -w client-admin"
+  },
+  "devDependencies": { "concurrently": "^9.1.2" }
+}
